@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-android:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
       - name: Checkout repository
@@ -29,10 +29,7 @@ jobs:
         run: dotnet workload install android
 
       - name: Restore & Publish APK
-        run: |
-          PROJECT=$(find MuAndroid -maxdepth 2 -name "*.csproj" | head -n 1)
-          echo "Compilando proyecto: $PROJECT"
-          dotnet publish "$PROJECT" -f net10.0-android -c Release -o ./output /p:AndroidPackageFormat=apk
+        run: dotnet publish MuAndroid/MuAndroid.csproj -f net10.0-android -c Release -o ./output /p:AndroidPackageFormat=apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
