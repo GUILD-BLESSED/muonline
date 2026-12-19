@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - master
 
 jobs:
   build-android:
@@ -21,19 +20,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup .NET 8 SDK
+      - name: Setup .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Install Android workload
         run: dotnet workload install android
 
       - name: Restore & Publish APK
         run: |
-          PROJECT=$(find . -name "*Android*.csproj" | head -n 1)
+          PROJECT=$(find MuAndroid -maxdepth 2 -name "*.csproj" | head -n 1)
           echo "Compilando proyecto: $PROJECT"
-          dotnet publish "$PROJECT" -f net8.0-android -c Release -o ./output /p:AndroidPackageFormat=apk
+          dotnet publish "$PROJECT" -f net10.0-android -c Release -o ./output /p:AndroidPackageFormat=apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
